@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
     // Spam checks
     if (body.website) return NextResponse.json({ ok: true })
-    if (typeof elapsed === 'number' && elapsed < 2000) return NextResponse.json({ ok: true })
+    if (typeof elapsed !== 'number' || elapsed < 3000) return NextResponse.json({ ok: true })
     if (!name || !email || !message) return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     const noSpaces = String(message).replace(/\s/g, '')
     if (noSpaces.length > 60 && noSpaces.length === String(message).length) return NextResponse.json({ ok: true })
